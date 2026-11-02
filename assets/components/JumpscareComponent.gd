@@ -19,27 +19,27 @@ class_name JumpscareComponent extends Component
 
 #functions
 func _ready() -> void:
-    if character_attack_component != null:
-        character_attack_component.connect("attack", _character_attack);
+	if character_attack_component != null:
+		character_attack_component.connect("attack", _character_attack);
 
 func _character_attack() -> void:
-    if player_component.is_alive:
-        pause_menu.process_mode = Node.PROCESS_MODE_DISABLED;
-        
-        if tails_doll_mechanic_component.tails_doll_effect.modulate.a != 0:
-            tails_doll_mechanic_component._make_face_disappear();
-            
-        clock_timer.stop();
-        player_component.is_alive = false;
+	if player_component.is_alive:
+		pause_menu.process_mode = Node.PROCESS_MODE_DISABLED;
+		
+		if tails_doll_mechanic_component.tails_doll_effect.modulate.a != 0:
+			tails_doll_mechanic_component._make_face_disappear();
+			
+		clock_timer.stop();
+		player_component.is_alive = false;
 
-        if mask_component.is_using_mask:
-            mask_component._take_off_mask();
-            await mask_component.mask_is_off;
+		if mask_component.is_using_mask:
+			mask_component._take_off_mask();
+			await mask_component.mask_is_off;
 
-        if player_component.direction != "Office":
-            office_room_component._go_to_room();
-            await office_room_component._player_went_to_room;
+		if player_component.direction != "Office":
+			office_room_component._go_to_room();
+			await office_room_component._player_went_to_room;
 
-        main.killedBy = game_over_name;
-        jumpscare_animation.get_node("AnimationPlayer").play("jumpscare");
-        GlobalAudioManager.get_node(jumpscare_sound_name).play();
+		main.killedBy = game_over_name;
+		jumpscare_animation.get_node("AnimationPlayer").play("jumpscare");
+		GlobalAudioManager.get_node(jumpscare_sound_name).play();

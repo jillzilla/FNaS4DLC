@@ -15,13 +15,13 @@ const MAXALPHA: float = 1;
 
 #functions
 func _ready() -> void:
-    room.connect("_player_went_to_room", player_went_to_room);
+	room.connect("_player_went_to_room", player_went_to_room);
 
 func player_went_to_room() -> void:
-    rng.randomize();
-    if rng.randf() <= random_encounter:
-        sprite.modulate.a = MAXALPHA;
-        if tween_disappear:
-            tween_disappear.kill();
-        tween_disappear = create_tween();
-        tween_disappear.tween_property(sprite, "modulate:a", MINALPHA, FADESPEED).set_trans(Tween.TRANS_CUBIC);
+	rng.randomize();
+	if rng.randf() <= random_encounter:
+		sprite.modulate.a = MAXALPHA;
+		if tween_disappear:
+			tween_disappear.kill();
+		tween_disappear = create_tween();
+		tween_disappear.tween_property(sprite, "modulate:a", MINALPHA, FADESPEED).set_trans(Tween.TRANS_CUBIC);

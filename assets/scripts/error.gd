@@ -6,12 +6,12 @@ extends Node
 
 #functions
 func _ready() -> void:
-    DiscordManager._update_details("???");
-    DiscordManager._update_state("");
+	DiscordManager._update_details("???");
+	DiscordManager._update_state("");
 
 func _on_timer_timeout() -> void:
-    error_2.show();
-    timer_2.start();
+	error_2.show();
+	timer_2.start();
 
 func _on_timer_2_timeout() -> void:
-    get_tree().quit(0);
+	get_tree().quit(0);

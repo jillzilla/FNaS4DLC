@@ -10,11 +10,11 @@ class_name EasterEggComponent extends Component
 
 #functions
 func _ready() -> void:
-    room.connect("_player_went_to_room", player_went_to_room);
+	room.connect("_player_went_to_room", player_went_to_room);
 
 func player_went_to_room() -> void:
-    rng.randomize();
-    if rng.randf() <= random_encounter:
-        sprite.show();
-    else:
-        sprite.hide();
+	rng.randomize();
+	if rng.randf() <= random_encounter:
+		sprite.show();
+	else:
+		sprite.hide();

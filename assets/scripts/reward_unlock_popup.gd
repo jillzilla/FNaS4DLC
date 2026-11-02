@@ -11,21 +11,21 @@ var reward_name: Array[String] = [];
 
 #functions
 func add_to_queue(reward: String, icon: String = "uid://bap70d4fgowjy") -> void:
-    reward_icon.push_back(icon);
-    reward_name.push_back(reward);
+	reward_icon.push_back(icon);
+	reward_name.push_back(reward);
 
 func showcase() -> void:
-    if reward_name != [] && reward_icon != []:
-        var size: int = reward_name.size();
-        
-        for i in range(size):
-            reward_texture.texture = load(reward_icon[i]);
-            reward_text.text = reward_name[i];
-            animation.play("popup");
-            await animation.animation_finished;
-        
-        for i in range(size):
-            reward_icon.pop_front();
-            reward_name.pop_front();
-    else:
-        return ;
+	if reward_name != [] && reward_icon != []:
+		var size: int = reward_name.size();
+		
+		for i in range(size):
+			reward_texture.texture = load(reward_icon[i]);
+			reward_text.text = reward_name[i];
+			animation.play("popup");
+			await animation.animation_finished;
+		
+		for i in range(size):
+			reward_icon.pop_front();
+			reward_name.pop_front();
+	else:
+		return ;

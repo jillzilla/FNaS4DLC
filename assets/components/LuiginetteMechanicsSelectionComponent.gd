@@ -8,24 +8,24 @@ class_name LuiginetteMechanicsSelectionComponent extends Component
 
 #functions
 func _ready() -> void:
-    movement_component.connect("character_moved", luiginette_moved);
+	movement_component.connect("character_moved", luiginette_moved);
 
 func luiginette_moved() -> void:
-    if movement_component.current_position == 0:
-        match (movement_component.current_direction):
-            "Left Vent":
-               mask_mechanic_component.enable = true;
-               flashlight_mechanic_component.enable = false;
-               desk_mechanic_component.enable = false;
-            "Right Vent":
-               mask_mechanic_component.enable = true;
-               flashlight_mechanic_component.enable = false;
-               desk_mechanic_component.enable = false;
-            "Ceiling":
-               mask_mechanic_component.enable = false;
-               flashlight_mechanic_component.enable = true;
-               desk_mechanic_component.enable = false;
-            "Hallway":
-               mask_mechanic_component.enable = false;
-               flashlight_mechanic_component.enable = false;
-               desk_mechanic_component.enable = true;
+	if movement_component.current_position == 0:
+		match (movement_component.current_direction):
+			"Left Vent":
+				mask_mechanic_component.enable = true;
+				flashlight_mechanic_component.enable = false;
+				desk_mechanic_component.enable = false;
+			"Right Vent":
+				mask_mechanic_component.enable = true;
+				flashlight_mechanic_component.enable = false;
+				desk_mechanic_component.enable = false;
+			"Ceiling":
+				mask_mechanic_component.enable = false;
+				flashlight_mechanic_component.enable = true;
+				desk_mechanic_component.enable = false;
+			"Hallway":
+				mask_mechanic_component.enable = false;
+				flashlight_mechanic_component.enable = false;
+				desk_mechanic_component.enable = true;

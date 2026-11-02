@@ -8,14 +8,14 @@ class_name BTSoundsComponent extends Component
 
 #functions
 func _ready() -> void:
-    movement_component.connect("character_moved", bt_moved);
-    attack_component.connect("attack", bt_attacked);
+	movement_component.connect("character_moved", bt_moved);
+	attack_component.connect("attack", bt_attacked);
 
 func bt_moved() -> void:
-    if movement_component.current_position > -1:
-        movement_sounds.pick_random().play();
-    else:
-        laugh_sound.stop();
+	if movement_component.current_position > -1:
+		movement_sounds.pick_random().play();
+	else:
+		laugh_sound.stop();
 
 func bt_attacked() -> void:
-    laugh_sound.play();
+	laugh_sound.play();
